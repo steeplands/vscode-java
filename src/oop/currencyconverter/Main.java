@@ -1,40 +1,23 @@
 package oop.currencyconverter;
-
-import helper.SavitchIn;
-
 public class Main {
     public static void main(String[] args) {
-        CurrencyConverter cc = new CurrencyConverter(10);
+        CurrencyConverter converter = new CurrencyConverter();
 
-        Currency eur = new Currency("EUR", 1);
-        Currency jpy = new Currency("JPY", 174.8);
+        Currency eur = new Currency("EUR", "Euro", 1.0);
+        Currency usd = new Currency("USD", "US-Dollar", 0.92); // 1 USD = 0.92 EUR
+        Currency gbp = new Currency("GBP", "Britisches Pfund", 1.17); // 1 GBP = 1.17 EUR
+        Currency jpy = new Currency("JPY", "Japanischer Yen", 0.0061); // 1 JPY = 0.0061 EUR
 
-        cc.addCurrency(eur);
-        cc.addCurrency(jpy);
-        cc.addCurrency(new Currency("GBP",0.84));
-        cc.addCurrency("USD", 1.1);
+        double amountToConvert = 150.0;
+        double result = converter.convert(amountToConvert, usd, gbp);
 
-        System.out.println("=== Currency Converter ===");
-        System.out.println("Supported currencies: EUR/USD/JPY/GBP");
+        System.out.printf("%.2f %s entsprechen %.2f %s%n", 
+                amountToConvert, usd.getCode(), result, gbp.getCode());
 
-        Currency from;
-        Currency to;
-        double ammount;
-
-        while (true) {
-            System.out.print("Convert FROM: ");
-            from = cc.getCurrencyFromSymbol(SavitchIn.readLine());
-            System.out.print("TO: ");
-            to = cc.getCurrencyFromSymbol(SavitchIn.readLine());
-
-            if (to != null && from != null) break;
-        }
-
-        System.out.println("Ammount: ");
-        ammount = SavitchIn.readLineDouble();
-
-        double result = cc.convert(from, to, ammount);
-
-        System.out.printf("%f %s --> %f %d", ammount, from.getSymbol(), result, to.getSymbol());
+        double amountEuro = 50.0;
+        double resultJpy = converter.convert(amountEuro, eur, jpy);
+        
+        System.out.printf("%.2f %s entsprechen %.2f %s%n", 
+                amountEuro, eur.getCode(), resultJpy, jpy.getCode());
     }
 }

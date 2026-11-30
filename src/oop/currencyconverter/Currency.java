@@ -1,27 +1,30 @@
 package oop.currencyconverter;
 
-public class Currency {
-    private String symbol;
-    private double toEUR;
+class Currency {
+    private String code;       // z. B. "USD", "JPY"
+    private String name;       // z. B. "US-Dollar"
+    private double rateToEur;  // Wie viel Euro ist 1 Einheit dieser Währung wert? (Basis: EUR = 1.0)
 
-    public Currency(String symbol, double toEUR) {
-        this.toEUR = Math.abs(toEUR);
-        this.symbol = symbol.toUpperCase();
+    public Currency(String code, String name, double rateToEur) {
+        this.code = code;
+        this.name = name;
+        this.rateToEur = rateToEur;
     }
 
-    public String getSymbol() {
-        return this.symbol;
+    public String getCode() {
+        return code;
     }
 
-    public double getToEUR() {
-        return this.toEUR;
+    public String getName() {
+        return name;
     }
 
-    public double convertToEUR(double ammount) {
-        return ammount / this.toEUR;
+    public double getRateToEur() {
+        return rateToEur;
     }
 
-    public double convertFromEUR(double ammount) {
-        return ammount * this.toEUR;
+    @Override
+    public String toString() {
+        return name + " (" + code + ")";
     }
 }
