@@ -1,30 +1,26 @@
 package oop.enumerations.currency;
 
-class Currency {
-    private String code;       // z. B. "USD", "JPY"
-    private String name;       // z. B. "US-Dollar"
-    private double rateToEur;  // Wie viel Euro ist 1 Einheit dieser Währung wert? (Basis: EUR = 1.0)
+public enum Currency {
+    EUR("EUR", "Euro", 1),
+    USD("USD", "US-Dollar", 0.92),
+    GBP("GBP", "Pounds", 1.2),
+    JPY("JPY", "Yen (Japan)", 0.0058);
 
-    public Currency(String code, String name, double rateToEur) {
+    public final String displayName;
+    public final String code;
+    private double rateToEuro;
+    
+    Currency(String code, String name, double rateToEuro) {
         this.code = code;
-        this.name = name;
-        this.rateToEur = rateToEur;
+        this.displayName = name;
+        this.rateToEuro = rateToEuro;
     }
 
-    public String getCode() {
-        return code;
+    public double toCurrency(double ammount) {
+        return ammount * this.rateToEuro;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public double getRateToEur() {
-        return rateToEur;
-    }
-
-    @Override
-    public String toString() {
-        return name + " (" + code + ")";
+    public double fromCurrency(double ammount) {
+        return ammount;
     }
 }

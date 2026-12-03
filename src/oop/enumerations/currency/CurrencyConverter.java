@@ -5,10 +5,14 @@ class CurrencyConverter {
             throw new IllegalArgumentException("Ungültige Währung angegeben.");
         }
 
-        double amountInEur = amount * fromCurrency.getRateToEur();
+        double amountInEur = amount * fromCurrency.rateToEuro;
 
-        double convertedAmount = amountInEur / toCurrency.getRateToEur();
+        double convertedAmount = amountInEur / toCurrency.rateToEuro;
 
         return convertedAmount;
+    }
+
+    public double toEUR(double amount) {
+        return 0;
     }
 }
