@@ -1,4 +1,4 @@
-package oop.currencyconverter;
+package oop.enumerations.currency;
 
 public enum EnumCurrency {
     EUR("Euro", 1),

@@ -1,0 +1,14 @@
+package oop.enumerations.currency;
+class CurrencyConverter {
+    public double convert(double amount, Currency fromCurrency, Currency toCurrency) {
+        if (fromCurrency == null || toCurrency == null) {
+            throw new IllegalArgumentException("Ungültige Währung angegeben.");
+        }
+
+        double amountInEur = amount * fromCurrency.getRateToEur();
+
+        double convertedAmount = amountInEur / toCurrency.getRateToEur();
+
+        return convertedAmount;
+    }
+}
