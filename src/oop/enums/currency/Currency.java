@@ -16,11 +16,19 @@ public enum Currency {
         this.rateToEuro = rateToEuro;
     }
 
-    public double toCurrency(double ammount) {
+    public double convertToEuro(double ammount) {
         return ammount * this.rateToEuro;
     }
 
-    public double fromCurrency(double ammount) {
-        return ammount;
+    public double convertFromEuro(double ammount) {
+        return ammount / this.rateToEuro;
+    }
+
+    public double convertToCurrency(double ammount, Currency targetCurrency) {
+        return targetCurrency.convertFromEuro(this.convertToEuro(ammount));
+    }
+
+    public double convertFromCurrency(double ammount, Currency sourceCurrency) {
+        return this.convertFromEuro(sourceCurrency.convertToEuro(ammount));
     }
 }

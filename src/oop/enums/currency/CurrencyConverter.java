@@ -1,18 +1,25 @@
 package oop.enums.currency;
-class CurrencyConverter {
-    public double convert(double amount, Currency fromCurrency, Currency toCurrency) {
-        if (fromCurrency == null || toCurrency == null) {
-            throw new IllegalArgumentException("Ungültige Währung angegeben.");
-        }
 
-        double amountInEur = amount * fromCurrency.rateToEuro;
+public class CurrencyConverter {
+    public static void main(String[] args) {
+        double amountUsdToConvert = 150.0;
+        double result = Currency.USD.convertToCurrency(amountUsdToConvert, Currency.GBP);
 
-        double convertedAmount = amountInEur / toCurrency.rateToEuro;
+        System.out.printf("%.2f %s entsprechen %.2f %s%n", 
+                amountUsdToConvert,
+                Currency.USD.displayName,
+                result,
+                Currency.GBP.displayName
+            );
 
-        return convertedAmount;
-    }
-
-    public double toEUR(double amount) {
-        return 0;
+        double amountEuro = 50.0;
+        double resultJpy = Currency.JPY.convertFromEuro(amountEuro);
+        
+        System.out.printf("%.2f %s entsprechen %.2f %s%n", 
+                amountEuro,
+                Currency.EUR.displayName,
+                resultJpy,
+                Currency.JPY.displayName
+            );
     }
 }
