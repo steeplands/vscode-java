@@ -1,4 +1,4 @@
-package oop.enumerations.currency;
+package oop.enums.currency;
 public class Main {
     public static void main(String[] args) {
         CurrencyConverter converter = new CurrencyConverter();

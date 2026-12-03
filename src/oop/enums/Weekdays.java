@@ -1,4 +1,4 @@
-package oop.enumerations;
+package oop.enums;
 
 public enum Weekdays {
     MONDAY("Montag"),

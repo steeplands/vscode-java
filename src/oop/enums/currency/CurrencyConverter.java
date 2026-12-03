@@ -1,4 +1,4 @@
-package oop.enumerations.currency;
+package oop.enums.currency;
 class CurrencyConverter {
     public double convert(double amount, Currency fromCurrency, Currency toCurrency) {
         if (fromCurrency == null || toCurrency == null) {
