@@ -16,10 +16,10 @@ public class CurrencyConverter {
         double resultJpy = Currency.JPY.convertFromEuro(amountEuro);
         
         System.out.printf("%.2f %s entsprechen %.2f %s%n", 
-                amountEuro,
-                Currency.EUR.displayName,
-                resultJpy,
-                Currency.JPY.displayName
-            );
+            amountEuro,
+            Currency.EUR.displayName,
+            resultJpy,
+            Currency.JPY.displayName
+        );
     }
 }
