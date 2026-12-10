@@ -2,7 +2,7 @@ package recursion;
 
 import helper.SavitchIn;
 
-public class countdown {
+public class Countdown {
     public static void down(int n) {
         System.out.println("T- " + n);
 
