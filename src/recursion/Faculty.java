@@ -12,6 +12,7 @@ public class Faculty {
     public static void main(String[] args) {
         System.out.print("Zahl eingeben: ");
         int n = SavitchIn.readLineInt();
-        System.out.println(fac(n));
+
+        System.out.println(n + "! = " + fac(n));
     }
 }
