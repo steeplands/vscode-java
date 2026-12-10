@@ -1,12 +1,14 @@
 package recursion;
 
+import java.math.BigInteger;
+
 import helper.SavitchIn;
 
 public class Faculty {
-    public static int fac(int n) {
-        if (n < 0) return 0;  
-        if (n == 0) return 1;
-        return n * fac(--n);
+    public static BigInteger fac(int n) {
+        if (n < 0) return BigInteger.ZERO;  
+        if (n == 0) return BigInteger.ONE;
+        return BigInteger.valueOf(n).multiply(fac(--n));
     }
 
     public static void main(String[] args) {
